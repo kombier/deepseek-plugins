@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mermaid diagrams",
+    "description": "Renders ```mermaid code fences in chat as interactive diagram cards: the banner names the diagram type and offers zoom controls, fullscreen view, source toggle, and copy. While a message is still streaming, or when a diagram has a syntax error, the fence stays a plain code block. Colors come from the interface theme and follow light/dark. Diagrams are drawn locally in the page with Mermaid at its strict security level; nothing is sent anywhere, and the library loads once, the first time a diagram appears. Add colorful or plain after the fence language to use one of Mermaid's built-in looks."
+  }
+}

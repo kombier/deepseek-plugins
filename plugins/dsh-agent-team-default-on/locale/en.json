@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Enable agent teamwork by default",
+    "description": "Automatically turns on “Enable agent teamwork” in the model and reasoning menu for every new root session and ordinary fork, exposing shared task-board tools and team guidance from the first step (with a small fixed prompt token cost per request). Existing sessions keep their saved selection and can still toggle teamwork individually from the model menu. Turning this plugin off restores the default off state for future new sessions."
+  }
+}

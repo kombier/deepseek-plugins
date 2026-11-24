@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Clickable file:// links",
+    "description": "Makes file:// Markdown links in chat clickable: left-click opens files in the right-hand preview (Cmd/Ctrl+click opens in a floating pane, directories reveal in Finder/Explorer, with #L line-anchor support), right-click opens the native file context menu, and the globe icon is replaced with the matching local file icon. Disabling restores default link rendering."
+  }
+}

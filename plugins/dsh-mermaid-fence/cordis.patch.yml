@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mermaid-fence
+      name: '@local/dsh-mermaid-fence'
+      config: {}

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-file-url-link
+      name: '@local/dsh-file-url-link'
+      config: {}

@@ -1,0 +1,11 @@
+{
+  "name": "deepseek-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo of custom plugins and bundles for DeepSeek Harness (DSH).",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "new": "node scripts/new-plugin.mjs"
+  }
+}

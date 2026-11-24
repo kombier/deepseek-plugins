@@ -1,0 +1,4 @@
+- id: agent-team
+  name: '@deepseek-ai/dsh-agent-team'
+  config:
+    defaultEnabled: true
