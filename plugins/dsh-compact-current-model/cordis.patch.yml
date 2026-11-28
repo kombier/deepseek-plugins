@@ -1,0 +1,4 @@
+# Replace the existing backend, retaining its configured pressure/retention policy.
+# Do not insert a second provider for the singleton compaction service.
+- id: compaction-basic
+  name: '@local/dsh-compact-current-model'
