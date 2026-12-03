@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-session-executors
+      name: '@local/dsh-session-executors'
+      config: {}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session Executor Mode",
+    "description": "Adds a per-session Executor Mode toggle (off by default). When enabled, replaces the native model picker with external CLI executor and model selectors (Antigravity CLI / Codex CLI), preserves per-executor native session resume with incremental handoff, and persists turns back to the DSH timeline."
+  }
+}
