@@ -1,0 +1,4 @@
+# Presets own isolated backends; install a Host effect, not another backend.
+- insert:
+    - id: dsh-compact-current-model
+      name: '@local/dsh-compact-current-model'

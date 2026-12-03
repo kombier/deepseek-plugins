@@ -9,6 +9,7 @@ DeepSeek Harness（DSH）自研插件与配置扩展合集仓库（Monorepo）�
 | [`plugins/dsh-mermaid-fence`](./plugins/dsh-mermaid-fence) | `@local/dsh-mermaid-fence` | Web UI 插件 | `0.4.1` | 将聊天中的 ```` ```mermaid ```` 代码块直接渲染为交互式图表卡片（支持缩放、`⤢` 全屏检视、图表/源码原地切换与浅/深色主题适配） |
 | [`plugins/dsh-file-url-link`](./plugins/dsh-file-url-link) | `@local/dsh-file-url-link` | Web UI 插件 | `0.1.2` | 修复聊天消息中 `file://` 本地文件/目录链接无法点击的问题（左键右侧栏预览 / 目录在访达定位、`⌘+左键` 悬浮窗预览、右键原生文件菜单、修正地球图标） |
 | [`plugins/dsh-agent-team-default-on`](./plugins/dsh-agent-team-default-on) | `@local/dsh-agent-team-default-on` | 配置覆盖 Bundle | `1.0.1` | 为所有新建根会话默认开启「启用智能体团队协作（Agent Teams）」 |
+| [`plugins/dsh-compact-current-model`](./plugins/dsh-compact-current-model) | `@local/dsh-compact-current-model` | Host 插件 | `0.1.1` | 手动与自动压缩跟随会话最新选择的模型，保留内置压缩事务；仅适配 DSH `0.2.2-rc.5` |
 
 ## 目录结构与扩展约定
 

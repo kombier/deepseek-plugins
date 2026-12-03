@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Compact with current model",
+    "description": "Use the session's latest selected provider and model for /compact, automatic compaction, and overflow recovery, even before that model has answered. Keeps native summary prompts and history transactions. No fallback to old or other models; manual failures show their cause. For DSH 0.2.2-rc.5 only. Overrides fixed summary targets while enabled; disabling restores the built-in backend."
+  }
+}
