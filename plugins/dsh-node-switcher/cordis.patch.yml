@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-node-switcher
+      name: '@local/dsh-node-switcher'
+      config: {}

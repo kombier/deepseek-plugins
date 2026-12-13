@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remote Node Switcher",
+    "description": "Shows a compact node pill in remote Web/PWA mode to open a reverse-proxy node selector page. Cookie name, switcher path, and display labels are configurable; automatically hidden on localhost desktop."
+  }
+}
