@@ -1,6 +1,8 @@
 # @local/dsh-node-switcher
 
-Adds a compact node-switcher pill in remote Web/PWA mode to jump to a reverse-proxy node selector page (default `/__nodes`), plus optional top-edge clearance for standalone mobile PWAs. Automatically hidden on `localhost` / `127.0.0.1` desktop sessions.
+Adds a compact node-switcher pill and optional top-edge clearance **only in standalone PWAs**. The pill opens the reverse proxy's node selector (default `/__nodes`).
+
+The plugin runs on HTTP(S) pages when `display-mode: standalone` matches or iOS reports `navigator.standalone === true`. Regular browser tabs and the native DSH desktop app (`dsh-app:`) get no button, extra padding, or theme observer.
 
 ## Configuration
 

@@ -1,6 +1,5 @@
 /*!
- * @local/dsh-node-switcher — Remote Web/PWA node switcher pill.
- * Only activates when accessed via a non-loopback hostname.
+ * @local/dsh-node-switcher — Node switcher for standalone PWAs only.
  */
 window.__ModuleLoader__.load({
   id: '@local/dsh-node-switcher',
@@ -42,8 +41,13 @@ window.__ModuleLoader__.load({
     }
 
     function apply(ctx, rawConfig) {
-      const h = window.location.hostname;
-      if (h === '127.0.0.1' || h === 'localhost' || h === '::1') return;
+      const { protocol } = window.location;
+      if (protocol !== 'https:' && protocol !== 'http:') return;
+
+      const isStandalone =
+        window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches;
+      if (!isStandalone) return;
 
       const cfg = rawConfig && typeof rawConfig === 'object' ? rawConfig : {};
       const switchPath = typeof cfg.switchPath === 'string' && cfg.switchPath ? cfg.switchPath : '/__nodes';
@@ -53,12 +57,8 @@ window.__ModuleLoader__.load({
           : 14;
 
       ctx.effect(() => {
-        const isStandalone =
-          window.navigator.standalone === true ||
-          window.matchMedia('(display-mode: standalone)').matches;
-
         const styleEl = document.createElement('style');
-        if (isStandalone && topOffset > 0) {
+        if (topOffset > 0) {
           styleEl.textContent =
             `#root { padding-top: ${topOffset}px !important; box-sizing: border-box !important; }`;
           document.head.appendChild(styleEl);
@@ -70,9 +70,7 @@ window.__ModuleLoader__.load({
         btn.textContent = '⇄ ' + resolveLabel(cfg);
         Object.assign(btn.style, {
           position: 'fixed',
-          top: isStandalone
-            ? `calc(${14 + topOffset}px + env(safe-area-inset-top))`
-            : 'calc(14px + env(safe-area-inset-top))',
+          top: `calc(${14 + topOffset}px + env(safe-area-inset-top))`,
           right: '14px',
           zIndex: '99999',
           height: '28px',
