@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import plugin from './package.json' with { type: 'json' };
 
 export const name = 'compact-current-model';
 const ownerKey = Symbol.for('@local/dsh-compact-current-model/owner');
@@ -16,15 +17,15 @@ async function hostModules() {
   if (!anchor) throw new Error('Cannot locate this DSH installation; DSH_INSTALL_DIR or packaged Desktop is required.');
   const require = createRequire(anchor);
   const manifest = require(anchor);
-  if (manifest.name !== '@deepseek-ai/dsh' || manifest.version !== '0.2.2-rc.5') {
-    throw new Error('Current-model compaction only supports DSH 0.2.2-rc.5.');
+  if (manifest.name !== '@deepseek-ai/dsh' || manifest.version !== plugin.engines.dsh) {
+    throw new Error(`Current-model compaction only supports DSH ${plugin.engines.dsh}.`);
   }
   return Promise.all(['dsh-compaction-basic', 'dsh-compaction', 'dsh-llm'].map(id =>
     import(pathToFileURL(require.resolve(`@deepseek-ai/${id}`)).href)));
 }
 
 /**
- * Presets own isolated backend instances. A reversible, rc.5-only method patch
+ * Presets own isolated backend instances. A reversible prototype patch
  * covers existing and future instances without rewriting their configuration.
  */
 export async function apply(ctx) {
@@ -49,8 +50,8 @@ export async function apply(ctx) {
         summarizationProvider: selected.provider,
         summarizationModel: selected.model,
       };
-      // Native policy lookup uses the old request header. Override BOTH layers
-      // so an old per-model summary target cannot redirect this call back.
+      // Native policy lookup prefers the last model that answered. Override
+      // both layers so an old per-model target cannot redirect this call back.
       // The facade belongs only to this invocation, never to the shared service.
       const facade = Object.create(this, {
         config: {
